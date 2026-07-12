@@ -1,0 +1,57 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.docstates
+*.log
+*.dll
+*.exe
+*.pdb
+*.userprefs
+*.pidb
+*.sln.DotSettings.user
+
+# Visual Studio
+.vs/
+*.slnx.user
+
+# Entity Framework
+Migrations/
+
+# Database
+*.mdf
+*.ldf
+*.db
+
+# Angular
+SpecimenCheckIn/node_modules/
+SpecimenCheckIn/dist/
+SpecimenCheckIn/.angular/
+SpecimenCheckIn/npm-debug.log
+SpecimenCheckIn/yarn-error.log
+SpecimenCheckIn/.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test Coverage
+coverage/
+*.coverage
+*.coveragexml
+
+# Temporary files
+*.tmp
+*.temp
+AppData/
+Local/
+Temp/

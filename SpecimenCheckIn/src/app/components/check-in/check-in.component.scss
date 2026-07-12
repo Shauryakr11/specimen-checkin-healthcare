@@ -1,0 +1,498 @@
+.check-in-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #f5f7fa;
+}
+
+.header {
+  background-color: #1e40af;
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .logo-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .subtitle {
+    font-size: 0.875rem;
+    opacity: 0.9;
+    margin: 0;
+  }
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.manifest-list {
+  width: 320px;
+  background-color: white;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.list-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+    color: #111827;
+  }
+
+  .count-badge {
+    font-size: 0.75rem;
+    color: #6b7280;
+    font-weight: 500;
+  }
+}
+
+.manifest-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.manifest-item {
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 2px solid transparent;
+
+  &:hover {
+    background-color: #f9fafb;
+  }
+
+  &.selected {
+    background-color: #eff6ff;
+    border-color: #3b82f6;
+  }
+
+  .manifest-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+
+    h3 {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      margin: 0;
+      color: #111827;
+    }
+
+    .specimen-count {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+  }
+
+  .manifest-details {
+    .detail-row {
+      margin-bottom: 0.25rem;
+      font-size: 0.8125rem;
+      color: #4b5563;
+
+      .label {
+        display: block;
+        color: #111827;
+      }
+    }
+
+    mat-chip {
+      height: 20px;
+      font-size: 0.6875rem;
+      padding: 0 8px;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .discrepancy-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    color: #dc2626;
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .ready-badge {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.5rem;
+    background-color: #d1fae5;
+    color: #065f46;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-align: center;
+  }
+}
+
+.view-all-btn {
+  margin: 1rem;
+  justify-content: space-between;
+}
+
+.manifest-detail {
+  flex: 1;
+  background-color: #f9fafb;
+  overflow-y: auto;
+  padding: 2rem;
+}
+
+.empty-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #9ca3af;
+
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    color: #4b5563;
+  }
+
+  p {
+    margin: 0;
+    color: #6b7280;
+  }
+}
+
+.detail-content {
+  max-width: 1400px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-size: 1.875rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem 0;
+    color: #111827;
+  }
+
+  .clinic-name {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 1rem;
+  }
+}
+
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #d1d5db;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  &.success {
+    border-left-color: #10b981;
+  }
+
+  &.pending {
+    border-left-color: #f59e0b;
+  }
+
+  &.danger {
+    border-left-color: #ef4444;
+  }
+
+  .stat-number {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    margin-top: 0.5rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+.ready-message {
+  background-color: #d1fae5;
+  border: 1px solid #6ee7b7;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  color: #065f46;
+
+  mat-icon {
+    color: #10b981;
+  }
+
+  span {
+    font-weight: 500;
+  }
+}
+
+.specimens-section {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 0.25rem 0;
+    color: #111827;
+  }
+
+  .section-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0 0 1.5rem 0;
+  }
+}
+
+.specimens-table {
+  width: 100%;
+
+  th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    letter-spacing: 0.05em;
+    background-color: #f9fafb;
+  }
+
+  td {
+    font-size: 0.875rem;
+    color: #111827;
+  }
+
+  .specimen-row {
+    &:hover {
+      background-color: #f9fafb;
+    }
+  }
+
+  mat-chip {
+    height: 24px;
+    font-size: 0.75rem;
+    padding: 0 10px;
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: 0.25rem;
+  }
+}
+
+.discrepancies-section {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 1.5rem;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 1rem 0;
+    color: #991b1b;
+
+    mat-icon {
+      color: #dc2626;
+    }
+  }
+}
+
+.discrepancy-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  border-left: 3px solid #dc2626;
+
+  .disc-icon {
+    color: #dc2626;
+    flex-shrink: 0;
+  }
+
+  .disc-content {
+    flex: 1;
+  }
+
+  .disc-header {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+
+    .disc-type {
+      font-weight: 600;
+      color: #991b1b;
+      font-size: 0.875rem;
+    }
+
+    .disc-code {
+      padding: 0.125rem 0.5rem;
+      background-color: #fee2e2;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      color: #7f1d1d;
+    }
+  }
+
+  .disc-description {
+    font-size: 0.875rem;
+    color: #374151;
+    margin: 0 0 0.5rem 0;
+  }
+
+  .disc-time {
+    font-size: 0.75rem;
+    color: #6b7280;
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  color: #9ca3af;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+// Status chip styles
+.status-received {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+}
+
+.status-pending {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+}
+
+.status-flagged {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+}
+
+.status-added {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+.status-open {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+.status-in-transit {
+  background-color: #e0e7ff !important;
+  color: #3730a3 !important;
+}
+
+.status-closed {
+  background-color: #e5e7eb !important;
+  color: #374151 !important;
+}
+
+.status-closed-discrepancy {
+  background-color: #fed7aa !important;
+  color: #92400e !important;
+}

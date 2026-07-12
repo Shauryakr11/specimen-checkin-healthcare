@@ -1,0 +1,240 @@
+<div class="check-in-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo-section">
+        <mat-icon class="logo-icon">science</mat-icon>
+        <div>
+          <h1>IPI Pro</h1>
+          <p class="subtitle">Specimen Check-In</p>
+        </div>
+      </div>
+      <div class="user-info">
+        <mat-icon>person</mat-icon>
+        <span>Lab Tech 1</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Left Sidebar: Manifest List -->
+    <aside class="manifest-list">
+      <div class="list-header">
+        <h2>Verification Worklist</h2>
+        <span class="count-badge">{{ manifests.length }} SETTINGS</span>
+      </div>
+
+      <div *ngIf="loading" class="loading-container">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div *ngIf="!loading" class="manifest-items">
+        <div 
+          *ngFor="let manifest of manifests"
+          class="manifest-item"
+          [class.selected]="selectedManifest?.id === manifest.id"
+          (click)="selectManifest(manifest)">
+
+          <div class="manifest-header">
+            <h3>{{ manifest.code }}</h3>
+            <span class="specimen-count">{{ manifest.receivedCount }} / {{ manifest.totalSpecimens }} received</span>
+          </div>
+
+          <div class="manifest-details">
+            <div class="detail-row">
+              <span class="label">{{ manifest.clinicName }}</span>
+            </div>
+            <div class="detail-row">
+              <mat-chip [class]="getManifestStatusClass(manifest.status)">
+                {{ formatStatus(manifest.status) }}
+              </mat-chip>
+            </div>
+          </div>
+
+          <div *ngIf="manifest.discrepancyCount > 0" class="discrepancy-badge">
+            <mat-icon>warning</mat-icon>
+            <span>{{ manifest.discrepancyCount }} discrepancy</span>
+          </div>
+
+          <div *ngIf="manifest.pendingCount === 0 && manifest.status !== 'Closed' && manifest.status !== 'ClosedWithDiscrepancy'" 
+               class="ready-badge">
+            Ready to close
+          </div>
+        </div>
+
+        <div *ngIf="manifests.length === 0" class="empty-state">
+          <mat-icon>inbox</mat-icon>
+          <p>No manifests found</p>
+        </div>
+      </div>
+
+      <button mat-stroked-button class="view-all-btn">
+        View all manifests
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </aside>
+
+    <!-- Right Panel: Manifest Detail -->
+    <main class="manifest-detail">
+      <div *ngIf="!selectedManifest" class="empty-selection">
+        <mat-icon>assignment</mat-icon>
+        <h2>Select a manifest</h2>
+        <p>Choose a manifest from the list to view specimens and begin check-in</p>
+      </div>
+
+      <div *ngIf="selectedManifest" class="detail-content">
+        <!-- Detail Header -->
+        <div class="detail-header">
+          <div>
+            <h2>Manifest {{ selectedManifest.code }}</h2>
+            <p class="clinic-name">{{ selectedManifest.clinicName }} • Sent {{ selectedManifest.sentAt | date: 'dd MMM yyyy, HH:mm' }} • {{ selectedManifest.totalSpecimens }} specimens expected</p>
+          </div>
+          <div class="header-actions">
+            <button mat-stroked-button color="warn" *ngIf="selectedManifest.discrepancyCount > 0">
+              <mat-icon>flag</mat-icon>
+              Flag discrepancy
+            </button>
+            <button 
+              mat-raised-button 
+              color="primary"
+              [disabled]="!canClose()"
+              (click)="closeManifest()">
+              Mark Received & Close
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-cards">
+          <div class="stat-card">
+            <div class="stat-number">{{ selectedManifest.totalSpecimens }}</div>
+            <div class="stat-label">EXPECTED</div>
+          </div>
+          <div class="stat-card success">
+            <div class="stat-number">{{ selectedManifest.receivedCount }}</div>
+            <div class="stat-label">RECEIVED</div>
+          </div>
+          <div class="stat-card pending">
+            <div class="stat-number">{{ selectedManifest.pendingCount }}</div>
+            <div class="stat-label">PENDING</div>
+          </div>
+          <div class="stat-card danger" *ngIf="selectedManifest.flaggedCount > 0">
+            <div class="stat-number">{{ selectedManifest.flaggedCount }}</div>
+            <div class="stat-label">FLAGGED</div>
+          </div>
+        </div>
+
+        <!-- Ready to Close Message -->
+        <div *ngIf="canClose()" class="ready-message">
+          <mat-icon>check_circle</mat-icon>
+          <span>Matches {{ selectedManifest.totalSpecimens }} expected — ready to close.</span>
+        </div>
+
+        <!-- Specimens Table -->
+        <div class="specimens-section">
+          <h3>Specimens on manifest</h3>
+          <p class="section-subtitle">Total bottles covered by lab tech</p>
+
+          <table mat-table [dataSource]="selectedManifest.specimens || []" class="specimens-table">
+
+            <!-- Status Column -->
+            <ng-container matColumnDef="status">
+              <th mat-header-cell *matHeaderCellDef>STATUS</th>
+              <td mat-cell *matCellDef="let specimen">
+                <mat-chip [class]="getStatusClass(specimen.status)">
+                  {{ formatStatus(specimen.status) }}
+                </mat-chip>
+              </td>
+            </ng-container>
+
+            <!-- Specimen Code Column -->
+            <ng-container matColumnDef="code">
+              <th mat-header-cell *matHeaderCellDef>SPECIMEN ID</th>
+              <td mat-cell *matCellDef="let specimen">{{ specimen.code }}</td>
+            </ng-container>
+
+            <!-- Patient Column -->
+            <ng-container matColumnDef="patient">
+              <th mat-header-cell *matHeaderCellDef>PATIENT</th>
+              <td mat-cell *matCellDef="let specimen">{{ specimen.patientId }}</td>
+            </ng-container>
+
+            <!-- Site Column -->
+            <ng-container matColumnDef="site">
+              <th mat-header-cell *matHeaderCellDef>SITE</th>
+              <td mat-cell *matCellDef="let specimen">{{ specimen.site || '-' }}</td>
+            </ng-container>
+
+            <!-- Provider Column -->
+            <ng-container matColumnDef="provider">
+              <th mat-header-cell *matHeaderCellDef>PROVIDER</th>
+              <td mat-cell *matCellDef="let specimen">{{ specimen.provider || '-' }}</td>
+            </ng-container>
+
+            <!-- Received By Column -->
+            <ng-container matColumnDef="receivedBy">
+              <th mat-header-cell *matHeaderCellDef>RECEIVED BY</th>
+              <td mat-cell *matCellDef="let specimen">
+                {{ specimen.status === SpecimenStatus.Received ? 'Lab Tech 1' : '-' }}
+              </td>
+            </ng-container>
+
+            <!-- Time Column -->
+            <ng-container matColumnDef="time">
+              <th mat-header-cell *matHeaderCellDef>AT</th>
+              <td mat-cell *matCellDef="let specimen">
+                {{ specimen.receivedAt ? (specimen.receivedAt | date: 'HH:mm') : '-' }}
+              </td>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef></th>
+              <td mat-cell *matCellDef="let specimen">
+                <div class="action-buttons">
+                  <button 
+                    mat-icon-button 
+                    *ngIf="specimen.status === SpecimenStatus.Pending"
+                    (click)="receiveSpecimen(specimen)"
+                    matTooltip="Receive specimen">
+                    <mat-icon>check</mat-icon>
+                  </button>
+                  <button 
+                    mat-icon-button 
+                    *ngIf="specimen.status === SpecimenStatus.Pending"
+                    (click)="flagSpecimen(specimen)"
+                    matTooltip="Flag as missing">
+                    <mat-icon>flag</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="specimen-row"></tr>
+          </table>
+        </div>
+
+        <!-- Discrepancies Section -->
+        <div *ngIf="selectedManifest.discrepancies && selectedManifest.discrepancies.length > 0" class="discrepancies-section">
+          <h3>
+            <mat-icon>warning</mat-icon>
+            Discrepancies ({{ selectedManifest.discrepancies.length }})
+          </h3>
+          <div *ngFor="let disc of selectedManifest.discrepancies" class="discrepancy-card">
+            <mat-icon class="disc-icon">error_outline</mat-icon>
+            <div class="disc-content">
+              <div class="disc-header">
+                <span class="disc-type">{{ formatStatus(disc.type) }}</span>
+                <span class="disc-code" *ngIf="disc.specimenCode">{{ disc.specimenCode }}</span>
+              </div>
+              <p class="disc-description">{{ disc.description }}</p>
+              <span class="disc-time">{{ disc.createdAt | date: 'dd MMM yyyy HH:mm' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
